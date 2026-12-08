@@ -57,7 +57,9 @@ const ProjectHero = ({ project, url, summary, onCoverLoad, enableAnimation = tru
       </ol>
     </nav>
 
-    <div className="relative flex w-full justify-center px-4 pb-10 pt-[84px] max-sm:pb-5 max-sm:pt-[72px]">
+    {/* Top padding keeps the icon, which sticks out above the card, clear of
+        the breadcrumb pill (pill bottom is about 52px on mobile, 56px wider). */}
+    <div className="relative flex w-full justify-center px-4 pb-10 pt-[112px] max-sm:pb-5 max-sm:pt-[104px]">
       {/* The card is the animated element itself. Fading a wrapper around it
           would stop its backdrop blur until the fade ended, so the card would
           look see-through and then suddenly frosted. */}

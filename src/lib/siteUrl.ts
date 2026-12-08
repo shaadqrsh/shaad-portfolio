@@ -4,7 +4,7 @@ import resumeData from "./resume_data.json";
 // robots, JSON-LD, OpenGraph images, the agent endpoints).
 //
 // The canonical domain must win over NEXT_PUBLIC_VERCEL_URL. That variable
-// holds the per-deployment hostname (shaad-potfolio-<hash>.vercel.app), which
+// holds the per-deployment hostname (shaad-portfolio-<hash>.vercel.app), which
 // sits behind Vercel Deployment Protection and 302s to a login page for
 // anonymous clients. Social scrapers (WhatsApp, Instagram, Discord, iMessage)
 // fetch og:image as a separate anonymous request, so pointing them at that
