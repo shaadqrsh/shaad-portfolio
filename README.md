@@ -182,7 +182,7 @@ Every page's title, description and preview text sits in one table in [pageMeta.
 ## Pages, icons and previews
 
 - 404s use the same navbar and footer. [not-found.tsx](src/app/not-found.tsx) handles addresses that match no route. [(main)/not-found.tsx](src/app/(main)/not-found.tsx) handles unknown project slugs, inside the site layout. Both show [NotFoundContent](src/components/NotFoundContent.tsx).
-- Project pages show a Home > Projects > project breadcrumb, with matching `BreadcrumbList` JSON-LD.
+- Project pages end with a card for the next project and an All Projects button. The order matches the Projects page, newest first, and the last project leads back to the first.
 - Icons: `icon.svg`, `favicon.ico`, `icon-32.png`, `icon-192.png`, `icon-512.png`, a full-bleed `icon-maskable-512.png` and `apple-icon.png`, all listed in [manifest.ts](src/app/manifest.ts). The PNGs are rendered from `icon.svg` with sharp. Redo them if the logo changes.
 - Every public page has a 1200x630 preview card. If a card fails to draw, the route serves `src/lib/og-fallback.png`, a saved copy of the home card. Replace it after a card redesign.
 

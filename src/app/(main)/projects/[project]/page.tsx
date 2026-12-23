@@ -1,5 +1,4 @@
 import { projects } from "@/lib/agentProfile";
-import { jsonLdHtml, projectBreadcrumbJsonLd } from "@/lib/jsonLd";
 import { projectMeta } from "@/lib/pageMeta";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -24,18 +23,8 @@ export async function generateMetadata({ params }: { params: Promise<{ project: 
 export default async function Page({ params }: { params: Promise<{ project: string }> }) {
   const { project } = await params;
   const slug = Array.isArray(project) ? project[0] : project;
-  const meta = projects.find((p) => p.slug === slug);
   // Any other slug is a real 404, shown inside the site layout by
   // (main)/not-found.tsx, rather than an empty page that redirects.
-  if (!meta) notFound();
-  const title = meta.title;
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLdHtml(projectBreadcrumbJsonLd(slug, title)) }}
-      />
-      <ProjectIdPage url={slug} />
-    </>
-  );
+  if (!projects.some((p) => p.slug === slug)) notFound();
+  return <ProjectIdPage url={slug} />;
 }

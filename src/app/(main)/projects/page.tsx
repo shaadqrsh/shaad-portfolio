@@ -4,14 +4,10 @@ import { Appear, AppearReady, stagger } from "@/components/projects/Appear";
 import ProjectsCard from "@/components/ProjectsCard";
 import FilterPills from "@/components/ui/FilterPills";
 import Section from "@/components/ui/Section";
-import { dateKey } from "@/lib/dates";
 import { projectImg } from "@/lib/images";
 import { data } from "@/lib/projectId";
-import projects from "@/lib/Projects";
+import projects, { newestProjects as newest } from "@/lib/Projects";
 import { useState } from "react";
-
-/** Every project, newest first. Same-month projects keep their resume_data.json order. */
-const newest = [...projects].sort((a, b) => dateKey(b.date) - dateKey(a.date));
 
 // Games and everything else, told apart by each project's `game` flag in projectId.ts.
 const isGame = (url: string) => Boolean(data[url]?.game);

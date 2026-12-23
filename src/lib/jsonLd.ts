@@ -119,17 +119,3 @@ export const personJsonLd = () => {
     ],
   };
 };
-
-/**
- * Breadcrumbs for a project page, Home > Projects > the project, matching the
- * trail shown at the top of the page. Search results show it under the link.
- */
-export const projectBreadcrumbJsonLd = (slug: string, title: string) => ({
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: abs("/home") },
-    { "@type": "ListItem", position: 2, name: "Projects", item: abs("/projects") },
-    { "@type": "ListItem", position: 3, name: title, item: abs(`/projects/${slug}`) },
-  ],
-});

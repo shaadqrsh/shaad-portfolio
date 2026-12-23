@@ -2,6 +2,7 @@
 import Loader, { isImageCached, markImageCached, useSmartLoader } from "@/components/Loader";
 import { AppearReady } from "@/components/projects/Appear";
 import MediaPanel from "@/components/projects/MediaPanel";
+import NextProject from "@/components/projects/NextProject";
 import ProjectDetails from "@/components/projects/ProjectDetails";
 import ProjectHero from "@/components/projects/ProjectHero";
 import ProjectOverview from "@/components/projects/ProjectOverview";
@@ -57,6 +58,7 @@ const ProjectIdPage = ({ url }: { url: string }) => {
               <ProjectOverview project={project} />
               <MediaPanel project={project} url={url} />
               <ProjectDetails project={project} />
+              <NextProject url={url} />
             </div>
           </AppearReady.Provider>
         </>

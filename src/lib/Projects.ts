@@ -1,3 +1,4 @@
+import { dateKey } from "./dates";
 import resumeData from "./resume_data.json";
 
 /**
@@ -7,6 +8,16 @@ import resumeData from "./resume_data.json";
  * Everything on the site reads projects from here, never from the JSON.
  */
 const projects = resumeData.projects.filter((p) => !("hidden" in p && p.hidden));
+
+/** Every project, newest first. Same-month projects keep their resume_data.json order. */
+export const newestProjects = [...projects].sort((a, b) => dateKey(b.date) - dateKey(a.date));
+
+/** The project after this one on the Projects page. The last one leads back to the first. */
+export const nextProject = (url: string) => {
+  const i = newestProjects.findIndex((p) => p.url === url);
+  if (i < 0 || newestProjects.length < 2) return undefined;
+  return newestProjects[(i + 1) % newestProjects.length];
+};
 
 /**
  * Projects with a "featured" rank, in that order. The home page shows the
